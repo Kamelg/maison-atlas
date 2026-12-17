@@ -1,0 +1,118 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": true,
+			"palette": [
+				{ "slug": "ivoire", "name": "Ivoire", "color": "#F6F2E6" },
+				{ "slug": "creme", "name": "Crème", "color": "#FFFDF8" },
+				{ "slug": "sable", "name": "Sable", "color": "#EFE8D8" },
+				{ "slug": "bordeaux", "name": "Bordeaux", "color": "#6B1C2C" },
+				{ "slug": "bordeaux-fonce", "name": "Bordeaux foncé", "color": "#4E1220" },
+				{ "slug": "anthracite", "name": "Anthracite", "color": "#232323" },
+				{ "slug": "texte-doux", "name": "Texte doux", "color": "#4A433E" },
+				{ "slug": "or", "name": "Or (décor uniquement)", "color": "#C8A464" },
+				{ "slug": "or-clair", "name": "Or clair", "color": "#E3CB98" },
+				{ "slug": "olive", "name": "Olive", "color": "#4F5A2E" },
+				{ "slug": "bordure", "name": "Bordure", "color": "#E2D9C4" },
+				{ "slug": "blanc", "name": "Blanc", "color": "#FFFFFF" }
+			]
+		},
+		"layout": { "contentSize": "760px", "wideSize": "1240px" },
+		"spacing": {
+			"units": [ "px", "rem", "%", "vw" ],
+			"padding": true,
+			"spacingSizes": [
+				{ "slug": "20", "name": "XS", "size": "0.5rem" },
+				{ "slug": "30", "name": "S", "size": "1rem" },
+				{ "slug": "40", "name": "M", "size": "1.5rem" },
+				{ "slug": "50", "name": "L", "size": "clamp(2rem, 4vw, 3rem)" },
+				{ "slug": "60", "name": "XL", "size": "clamp(3rem, 7vw, 6rem)" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"defaultFontSizes": false,
+			"fontSizes": [
+				{ "slug": "small", "name": "Petit", "size": "0.875rem" },
+				{ "slug": "medium", "name": "Normal", "size": "1.0625rem" },
+				{ "slug": "large", "name": "Grand", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.25rem" } },
+				{ "slug": "x-large", "name": "Titre de section", "size": "2.75rem", "fluid": { "min": "1.875rem", "max": "2.75rem" } },
+				{ "slug": "xx-large", "name": "Titre principal", "size": "4rem", "fluid": { "min": "2.375rem", "max": "4rem" } }
+			],
+			"fontFamilies": [
+				{
+					"slug": "figtree",
+					"name": "Figtree",
+					"fontFamily": "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Figtree", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Figtree", "fontWeight": "500", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree-latin-500-normal.woff2" ] },
+						{ "fontFamily": "Figtree", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree-latin-600-normal.woff2" ] },
+						{ "fontFamily": "Figtree", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/figtree-latin-700-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "caslon",
+					"name": "Libre Caslon Text",
+					"fontFamily": "'Libre Caslon Text', Georgia, 'Times New Roman', serif",
+					"fontFace": [
+						{ "fontFamily": "Libre Caslon Text", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/libre-caslon-text-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Libre Caslon Text", "fontWeight": "400", "fontStyle": "italic", "fontDisplay": "swap", "src": [ "file:./assets/fonts/libre-caslon-text-latin-400-italic.woff2" ] },
+						{ "fontFamily": "Libre Caslon Text", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/libre-caslon-text-latin-700-normal.woff2" ] }
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|ivoire", "text": "var:preset|color|anthracite" },
+		"spacing": {
+			"blockGap": "1.5rem",
+			"padding": { "left": "clamp(1.25rem, 4vw, 1.5rem)", "right": "clamp(1.25rem, 4vw, 1.5rem)" }
+		},
+		"typography": { "fontFamily": "var:preset|font-family|figtree", "fontSize": "var:preset|font-size|medium", "lineHeight": "1.65" },
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|bordeaux" },
+				":hover": { "color": { "text": "var:preset|color|bordeaux-fonce" } },
+				":focus": { "outline": { "color": "var:preset|color|bordeaux", "offset": "3px", "style": "solid", "width": "2px" } }
+			},
+			"heading": {
+				"typography": { "fontFamily": "var:preset|font-family|caslon", "fontWeight": "400", "lineHeight": "1.15" },
+				"color": { "text": "var:preset|color|anthracite" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large", "lineHeight": "1.08" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "1.5rem" } },
+			"h4": { "typography": { "fontSize": "1.125rem", "fontFamily": "var:preset|font-family|figtree", "fontWeight": "700" } },
+			"button": {
+				"color": { "background": "var:preset|color|bordeaux", "text": "var:preset|color|blanc" },
+				"typography": { "fontFamily": "var:preset|font-family|figtree", "fontWeight": "600", "fontSize": "1rem", "lineHeight": "1.2" },
+				"border": { "radius": "4px" },
+				"spacing": { "padding": { "top": "0.9rem", "bottom": "0.9rem", "left": "1.5rem", "right": "1.5rem" } },
+				":hover": { "color": { "background": "var:preset|color|bordeaux-fonce", "text": "var:preset|color|blanc" } },
+				":focus": { "outline": { "color": "var:preset|color|bordeaux", "offset": "3px", "style": "solid", "width": "2px" } }
+			},
+			"caption": { "typography": { "fontSize": "var:preset|font-size|small" }, "color": { "text": "var:preset|color|texte-doux" } }
+		},
+		"blocks": {
+			"core/navigation": { "typography": { "fontSize": "0.9375rem", "fontWeight": "500" } },
+			"core/separator": { "color": { "text": "var:preset|color|or" } },
+			"core/quote": { "typography": { "fontFamily": "var:preset|font-family|caslon", "fontStyle": "italic" } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "En-tête", "area": "header" },
+		{ "name": "footer", "title": "Pied de page", "area": "footer" }
+	],
+	"customTemplates": [
+		{ "name": "page-sans-titre", "title": "Page sans titre (sections pleine largeur)", "postTypes": [ "page" ] }
+	]
+}

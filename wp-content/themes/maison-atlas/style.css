@@ -1,0 +1,211 @@
+/*
+Theme Name: Maison Atlas
+Theme URI: https://maisonatlas.be
+Author: Maison Atlas
+Description: Thème bloc léger pour Maison Atlas — Boucherie & Épicerie à Bastogne. Direction artistique « Atelier » : ivoire, bordeaux, anthracite.
+Requires at least: 6.8
+Tested up to: 7.2
+Requires PHP: 8.1
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: maison-atlas
+Tags: block-theme, full-site-editing, e-commerce, one-column, custom-colors
+*/
+
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+img { height: auto; }
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 2px solid var(--wp--preset--color--bordeaux);
+	outline-offset: 3px;
+}
+.has-anthracite-background-color :where(a, button):focus-visible,
+.has-olive-background-color :where(a, button):focus-visible { outline-color: var(--wp--preset--color--or-clair); }
+.screen-reader-text:focus { clip: auto !important; }
+
+/* Lien d'évitement */
+.ma-skip-link {
+	position: absolute; left: 1rem; top: -100px; z-index: 1000;
+	background: var(--wp--preset--color--anthracite); color: #fff; padding: .75rem 1rem; border-radius: 4px;
+}
+.ma-skip-link:focus { top: 1rem; color: #fff; }
+
+/* ---------- Typo utilitaires ---------- */
+.ma-eyebrow {
+	font-size: .8125rem !important; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+	margin-bottom: .75rem !important;
+}
+.ma-eyebrow:not([class*="-color"]) { color: var(--wp--preset--color--bordeaux); }
+.ma-lead { font-size: var(--wp--preset--font-size--large); line-height: 1.6; }
+.ma-note {
+	font-size: .8125rem; color: #7A5F2E;
+}
+
+/* ---------- En-tête ---------- */
+.ma-topbar { font-size: .875rem; }
+.ma-topbar p { margin: 0; }
+.ma-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--wp--preset--color--bordure); }
+.admin-bar .ma-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .ma-header { top: 46px; } }
+.ma-brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: inherit; }
+.ma-brand img { width: 54px; height: auto; display: block; }
+.ma-brand__name { font-family: var(--wp--preset--font-family--caslon); font-weight: 700; font-size: 1.375rem; letter-spacing: .04em; line-height: 1.1; white-space: nowrap; color: var(--wp--preset--color--anthracite); }
+.ma-brand__tag { display: block; font-size: .6875rem; font-weight: 600; letter-spacing: .18em; color: var(--wp--preset--color--bordeaux); white-space: nowrap; }
+@media (max-width: 600px) {
+	.ma-brand img { width: 44px; }
+	.ma-brand__name { font-size: 1.0625rem; }
+	.ma-brand__tag { font-size: .5625rem; letter-spacing: .12em; }
+	.ma-header .ma-hide-mobile, .ma-topbar .ma-hide-mobile { display: none !important; }
+}
+.wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--wp--preset--color--ivoire) !important; padding: 2rem 1.5rem;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { font-size: 1.25rem; }
+.wp-block-navigation .wp-block-navigation-item__content { padding-block: .5rem; }
+
+/* ---------- Boutons ---------- */
+.wp-block-button__link { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; box-sizing: border-box; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.wp-block-button.is-style-ma-contour .wp-block-button__link {
+	background: transparent; color: var(--wp--preset--color--bordeaux); border: 1.5px solid currentColor;
+}
+.wp-block-button.is-style-ma-contour .wp-block-button__link:hover { background: var(--wp--preset--color--bordeaux); color: #fff; border-color: var(--wp--preset--color--bordeaux); }
+.wp-block-button.is-style-ma-clair .wp-block-button__link { background: var(--wp--preset--color--ivoire); color: var(--wp--preset--color--anthracite); }
+.wp-block-button.is-style-ma-clair .wp-block-button__link:hover { background: #fff; color: var(--wp--preset--color--anthracite); }
+
+/* ---------- Hero ---------- */
+.ma-hero { min-height: min(86vh, 680px) !important; }
+.ma-hero .wp-block-cover__inner-container { width: 100%; }
+.ma-hero h1 { color: #fff; max-width: 15ch; }
+.ma-hero p { max-width: 38rem; }
+
+/* ---------- Réassurance ---------- */
+.ma-assurances { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem 2rem; }
+.ma-assurance { display: flex; align-items: center; gap: .875rem; }
+.ma-assurance svg { flex: none; width: 28px; height: 28px; }
+.ma-assurance p { margin: 0; line-height: 1.35; font-size: .875rem; color: var(--wp--preset--color--texte-doux); }
+.ma-assurance strong { display: block; font-size: .9375rem; color: var(--wp--preset--color--anthracite); }
+
+/* ---------- Cartes ---------- */
+.ma-cards { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.25rem; }
+@media (max-width: 600px) { .ma-cards.ma-cards--deux { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }
+.ma-card {
+	position: relative; background: var(--wp--preset--color--creme); border: 1px solid var(--wp--preset--color--bordure);
+	border-radius: 6px; overflow: hidden; margin: 0 !important;
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+.ma-card:hover, .ma-card:focus-within { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(35, 35, 35, .12); }
+.ma-card figure { margin: 0; }
+.ma-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.ma-card__body { padding: 1.125rem 1.25rem 1.375rem; }
+.ma-card__body h3 { margin: 0; font-size: 1.5rem; }
+.ma-card__body p { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.5; color: var(--wp--preset--color--texte-doux); }
+/* Toute la carte cliquable via le lien du titre */
+.ma-card h3 a { color: inherit; text-decoration: none; }
+.ma-card h3 a::after { content: ""; position: absolute; inset: 0; }
+@media (max-width: 600px) {
+	.ma-cards--deux .ma-card__body { padding: .875rem .875rem 1rem; }
+	.ma-cards--deux .ma-card__body h3 { font-size: 1.1875rem; }
+	.ma-cards--deux .ma-card__body p { font-size: .875rem; }
+}
+
+/* Étapes */
+.ma-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; counter-reset: step; }
+.ma-steps li { border: 1px solid #4A4542; border-radius: 6px; padding: 1.75rem 1.5rem; counter-increment: step; }
+.ma-steps li::before { content: counter(step); display: block; font-family: var(--wp--preset--font-family--caslon); font-size: 2.5rem; line-height: 1; color: var(--wp--preset--color--or); margin-bottom: .75rem; }
+.ma-steps strong { display: block; font-size: 1.125rem; margin-bottom: .35rem; color: #fff; }
+.ma-steps span { color: #CFC6B6; font-size: .9375rem; }
+
+/* Engagements */
+.ma-engagement { border-top: 1px solid var(--wp--preset--color--or); padding-top: 1.125rem; }
+.ma-engagement h3 { font-family: var(--wp--preset--font-family--figtree); font-weight: 700; font-size: 1.125rem; margin: 0 0 .35rem; }
+.ma-engagement p { margin: 0; color: var(--wp--preset--color--texte-doux); }
+
+/* Puces épicerie */
+.ma-chips { list-style: none; padding: 0 !important; margin: 0; display: flex; flex-wrap: wrap; gap: .625rem; }
+.ma-chips li { border: 1px solid #8C9560; border-radius: 999px; padding: .5rem 1rem; font-size: .9375rem; }
+.ma-chips a { color: inherit; text-decoration: none; }
+.ma-chips a:hover { text-decoration: underline; }
+
+/* Mosaïque photos */
+.ma-mosaic { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
+.ma-mosaic figure { margin: 0 !important; }
+.ma-mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; aspect-ratio: 1; }
+.ma-mosaic figure:first-child { grid-row: span 2; }
+.ma-mosaic figure:first-child img { aspect-ratio: auto; }
+
+.ma-rounded img { border-radius: 6px; }
+
+/* ---------- Pied de page & barre mobile ---------- */
+.ma-footer a { color: #D9D1C2; }
+.ma-footer a:hover { color: #fff; }
+.ma-footer .wp-block-navigation { font-weight: 400; }
+.ma-mobile-bar { display: none; }
+@media (max-width: 781px) {
+	.ma-mobile-bar {
+		display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+		justify-content: space-around; gap: .25rem; padding: .375rem .25rem calc(.375rem + env(safe-area-inset-bottom));
+		background: var(--wp--preset--color--creme); border-top: 1px solid var(--wp--preset--color--bordure);
+		box-shadow: 0 -6px 20px rgba(0, 0, 0, .08);
+	}
+	.ma-mobile-bar a {
+		flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+		min-height: 52px; font-size: .75rem; font-weight: 600; text-decoration: none; color: var(--wp--preset--color--anthracite); border-radius: 4px;
+	}
+	.ma-mobile-bar a.is-primary { background: var(--wp--preset--color--bordeaux); color: #fff; }
+	.ma-mobile-bar svg { width: 22px; height: 22px; }
+	body { padding-bottom: 72px; }
+}
+
+/* ---------- WooCommerce ---------- */
+.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale, .onsale {
+	background: var(--wp--preset--color--bordeaux) !important; color: #fff !important; border: 0 !important;
+	border-radius: 3px !important; font-size: .75rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.wc-block-components-product-price del, .price del { color: #6B6159; opacity: 1; }
+.wc-block-components-product-price ins, .price ins { text-decoration: none; color: var(--wp--preset--color--bordeaux); font-weight: 700; }
+.wp-block-woocommerce-product-template .wc-block-components-product-image img,
+.wp-block-post-featured-image img { border-radius: 6px 6px 0 0; }
+.wp-block-woocommerce-product-template > li {
+	background: var(--wp--preset--color--creme); border: 1px solid var(--wp--preset--color--bordure); border-radius: 6px; overflow: hidden; padding-bottom: 1.25rem;
+}
+.wp-block-woocommerce-product-template > li > *:not(.wc-block-components-product-image) { padding-inline: 1rem; }
+.wp-block-woocommerce-product-template .wp-block-post-title { font-family: var(--wp--preset--font-family--caslon); }
+.wc-block-components-product-image img { aspect-ratio: 1; object-fit: cover; }
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { transition: none !important; animation: none !important; }
+	.ma-card:hover, .ma-card:focus-within { transform: none; }
+}
+
+/* Sections pleine largeur collées les unes aux autres (pas d'espace de bloc entre bandes colorées) */
+.wp-site-blocks > main,
+.wp-site-blocks > footer,
+.wp-block-post-content > .alignfull,
+.wp-block-post-content > .alignfull + * { margin-block-start: 0 !important; }
+.wp-block-post-content > .alignfull { margin-block-end: 0; }
+
+/* En-tête : menu sur une ligne */
+.ma-header .wp-block-navigation__container { flex-wrap: nowrap; }
+.ma-header .wp-block-navigation-item__content, .ma-header .wp-block-button__link, .ma-header .ma-call { white-space: nowrap; }
+.ma-header .wp-block-navigation { font-size: .9375rem; }
+@media (max-width: 1240px) { .ma-header .wp-block-maison-atlas-call-button, .ma-header .ma-call-button { display: none !important; } }
+.ma-header .ma-brand { flex-shrink: 0; }
+.ma-header .ma-brand img { min-width: 44px; }
+.ma-header .wp-block-woocommerce-customer-account { display: none; } /* Commande sans compte client */
+@media (min-width: 601px) and (max-width: 1180px) {
+	.ma-header .wp-block-navigation { font-size: .875rem; }
+	.ma-header .wp-block-navigation__container { gap: .85rem !important; }
+	.ma-header .ma-brand__tag { display: none; }
+	.ma-header .ma-brand img { width: 44px; }
+	.ma-header .wp-block-button__link { padding: .65rem 1rem; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+	.ma-header .ma-brand__name { display: none; }
+	.ma-header .wp-block-navigation { font-size: .8125rem; }
+	.ma-header .wp-block-navigation__container { gap: .6rem !important; }
+	.ma-header .wp-block-button__link { padding: .55rem .75rem; font-size: .875rem; }
+}

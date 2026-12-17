@@ -1,0 +1,91 @@
+/* Blocs Maison Atlas — styles légers, couleurs reprises du thème (variables theme.json) */
+.ma-todo { color: #7A5F2E; font-style: italic; }
+.ma-note { font-size: .8125rem; color: #7A5F2E; }
+.ma-demo-banner { background: #C8A464; color: #232323; text-align: center; font-size: .875rem; font-weight: 600; padding: .5rem 1rem; }
+
+.ma-hours-summary { margin: 0; }
+
+.ma-contact-info { display: grid; grid-template-columns: max-content 1fr; gap: .75rem 1.5rem; margin: 0; }
+.ma-contact-info dt { font-weight: 600; }
+.ma-contact-info dd { margin: 0; }
+
+.ma-open-status { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.25rem; padding: .375rem .875rem; border-radius: 999px; background: #EFE8D8; font-size: .875rem; font-weight: 600; }
+.ma-open-status__dot { width: 8px; height: 8px; border-radius: 50%; background: #8A8178; }
+.ma-open-status.is-open { background: #E7EBDA; color: #3F4A1F; }
+.ma-open-status.is-open .ma-open-status__dot { background: #4F5A2E; }
+.ma-open-status.is-closed { background: #F3E3E3; color: #6B1C2C; }
+.ma-open-status.is-closed .ma-open-status__dot { background: #6B1C2C; }
+
+.ma-hours__table { width: 100%; max-width: 28rem; border-collapse: collapse; font-size: .9375rem; }
+.ma-hours__table caption { text-align: left; font-weight: 600; font-size: 1rem; padding-bottom: .5rem; }
+.ma-hours__table th { text-align: left; font-weight: 400; padding: .5625rem 0; }
+.ma-hours__table td { text-align: right; }
+.ma-hours__table tr { border-top: 1px solid var(--wp--preset--color--bordure, #E2D9C4); }
+.ma-hours__table .is-closed { color: #6B6159; }
+.ma-hours__closures { font-size: .875rem; margin-top: .75rem; }
+
+.ma-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.ma-action, .ma-call-button {
+	display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.25rem; box-sizing: border-box;
+	border: 1.5px solid var(--wp--preset--color--bordeaux, #6B1C2C); border-radius: 4px;
+	color: var(--wp--preset--color--bordeaux, #6B1C2C); font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s;
+}
+.ma-action:hover, .ma-call-button:hover { background: var(--wp--preset--color--bordeaux, #6B1C2C); color: #fff; }
+.ma-action.is-primary { background: var(--wp--preset--color--bordeaux, #6B1C2C); color: #fff; }
+.ma-action.is-primary:hover { background: var(--wp--preset--color--bordeaux-fonce, #4E1220); }
+.ma-actions.is-light .ma-action { border-color: #F6F2E6; color: #F6F2E6; }
+.ma-actions.is-light .ma-action.is-primary { background: #F6F2E6; color: #232323; }
+.ma-call-button { min-height: 44px; padding: 0 1rem; }
+
+.ma-map { position: relative; }
+.ma-map img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.ma-map__placeholder { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #E4DCCB; border-radius: 6px; text-align: center; padding: 1.5rem; }
+.ma-map__placeholder p { margin: 0; }
+.ma-map__link { display: inline-block; margin-top: .75rem; font-weight: 600; }
+
+/* Formulaires */
+.ma-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+.ma-form .is-full { grid-column: 1 / -1; }
+.ma-form label { display: block; font-weight: 600; font-size: .9375rem; margin-bottom: .375rem; }
+.ma-form .ma-optional { font-weight: 400; color: #6B6159; }
+.ma-form input[type="text"], .ma-form input[type="email"], .ma-form input[type="tel"], .ma-form input[type="date"], .ma-form input[type="number"], .ma-form select, .ma-form textarea {
+	width: 100%; box-sizing: border-box; min-height: 48px; padding: .625rem .875rem; font: inherit; color: inherit;
+	background: #fff; border: 1px solid #A89D88; border-radius: 4px;
+}
+.ma-form textarea { min-height: 8rem; }
+.ma-form .ma-consent { display: flex; gap: .625rem; align-items: flex-start; font-weight: 400; font-size: .875rem; line-height: 1.5; }
+.ma-form .ma-consent input { width: 20px; height: 20px; margin: .1rem 0 0; accent-color: #6B1C2C; flex: none; }
+.ma-form .ma-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.ma-form button { justify-self: start; border: 0; cursor: pointer; }
+.ma-form-notice { padding: .875rem 1rem; border-radius: 4px; margin-bottom: 1rem; font-weight: 600; }
+.ma-form-notice.is-success { background: #E7EBDA; color: #3F4A1F; }
+.ma-form-notice.is-error { background: #F3E3E3; color: #6B1C2C; }
+
+/* Offres */
+.ma-product-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.25rem; }
+.ma-product-card { position: relative; display: flex; flex-direction: column; background: var(--wp--preset--color--creme, #FFFDF8); border: 1px solid var(--wp--preset--color--bordure, #E2D9C4); border-radius: 6px; overflow: hidden; }
+.ma-product-card__media { position: relative; }
+.ma-product-card__media img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.ma-badge { position: absolute; top: .875rem; left: .875rem; background: #6B1C2C; color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .375rem .625rem; border-radius: 3px; }
+.ma-product-card__body { display: flex; flex-direction: column; gap: .375rem; padding: 1.25rem; flex: 1; }
+.ma-product-card__body p { margin: 0; }
+.ma-product-card__cat { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #6B6159; }
+.ma-product-card__title { margin: 0; font-size: 1.375rem; }
+.ma-product-card__title a { color: inherit; text-decoration: none; }
+.ma-product-card__until { font-size: .8125rem; color: #6B6159; }
+.ma-product-card__add { margin-top: auto; display: inline-flex; justify-content: center; align-items: center; min-height: 48px; text-decoration: none; border-radius: 4px; background: #6B1C2C; color: #fff; font-weight: 600; }
+.ma-product-card__add:hover { background: #4E1220; color: #fff; }
+.ma-product-card__add.is-secondary { background: transparent; color: #6B1C2C; border: 1.5px solid #6B1C2C; }
+.ma-product-card__price ins { text-decoration: none; color: #6B1C2C; font-weight: 700; font-size: 1.125rem; }
+
+.ma-table-wrap { overflow-x: auto; }
+.ma-table { width: 100%; border-collapse: collapse; }
+.ma-table th, .ma-table td { text-align: left; padding: .625rem .75rem; border-bottom: 1px solid #E2D9C4; vertical-align: top; }
+
+/* Informations au poids */
+.ma-weight-info { font-size: .875rem; color: #4A433E; margin: .25rem 0 0; }
+.ma-weighing-notice { background: #EFE8D8; border-left: 0; border-radius: 4px; padding: .875rem 1rem; font-size: .9375rem; margin-bottom: 1.25rem; }
+.ma-editor-hint { font-size: 12px; color: #757575; margin: 4px 0 0; }
+.ma-form > p, .ma-form > div { margin: 0; }
+.ma-form p { margin-block: 0; }
+.ma-price-kg, .price .ma-price-hint { white-space: normal; }
