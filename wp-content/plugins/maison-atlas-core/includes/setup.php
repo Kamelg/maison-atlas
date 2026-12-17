@@ -584,8 +584,12 @@ function ma_setup_categories( $ph ) {
 		} else {
 			$term_id = (int) $term->term_id;
 		}
-		if ( $ph && ! get_term_meta( $term_id, 'thumbnail_id', true ) ) {
-			update_term_meta( $term_id, 'thumbnail_id', $ph );
+		$current = (int) get_term_meta( $term_id, 'thumbnail_id', true );
+		if ( ! $current || $current === (int) $ph ) {
+			$img = ma_photo_id( array( $slug, $c[1] ), $ph, $c[0] );
+			if ( $img ) {
+				update_term_meta( $term_id, 'thumbnail_id', $img );
+			}
 		}
 		if ( $c[3] ) {
 			update_term_meta(
@@ -604,6 +608,28 @@ function ma_setup_categories( $ph ) {
 	if ( $uncat ) {
 		wp_update_term( $uncat->term_id, 'product_cat', array( 'name' => 'Divers', 'slug' => 'divers' ) );
 	}
+}
+
+/**
+ * Photo de démonstration (assets/images/photos/<clé>.webp du thème), importée une seule fois.
+ * Essaie chaque clé dans l'ordre ; à défaut, renvoie l'image provisoire.
+ *
+ * @param array  $keys  Clés possibles (slug du produit, de la catégorie…).
+ * @param int    $ph    Image provisoire.
+ * @param string $title Titre / texte alternatif de la photo.
+ * @return int ID de la pièce jointe.
+ */
+function ma_photo_id( $keys, $ph, $title = '' ) {
+	foreach ( array_filter( (array) $keys ) as $key ) {
+		$path = get_theme_file_path( 'assets/images/photos/' . $key . '.webp' );
+		if ( file_exists( $path ) ) {
+			$id = ma_import_image( $path, $title ? $title : $key, $title );
+			if ( $id ) {
+				return $id;
+			}
+		}
+	}
+	return (int) $ph;
 }
 
 /**
@@ -648,8 +674,9 @@ function ma_setup_demo_products( $ph ) {
 		$p->set_category_ids( $term ? array( $term->term_id ) : array() );
 		$p->set_stock_status( $it[6] );
 		$p->set_reviews_allowed( false );
-		if ( $ph ) {
-			$p->set_image_id( $ph );
+		$img = ma_photo_id( array( sanitize_title( $it[0] ), $it[1], $term && $term->parent ? get_term( $term->parent )->slug : '' ), $ph, $it[0] );
+		if ( $img ) {
+			$p->set_image_id( $img );
 		}
 		if ( $it[2] ) {
 			$p->update_meta_data( '_ma_by_weight', 'yes' );

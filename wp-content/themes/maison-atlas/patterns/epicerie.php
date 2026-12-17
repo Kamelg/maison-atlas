@@ -52,15 +52,15 @@ $ma_cats = array(
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:group {"className":"ma-mosaic","layout":{"type":"default"}} -->
 <div class="wp-block-group ma-mosaic"><!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo maison_atlas_img( 'placeholder-olive.webp' ); // phpcs:ignore ?>" alt="Image provisoire : épices en vrac"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo maison_atlas_img( 'placeholder-olive.webp', 'epices' ); // phpcs:ignore ?>" alt="Image provisoire : épices en vrac"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo maison_atlas_img( 'placeholder-olive.webp' ); // phpcs:ignore ?>" alt="Image provisoire : dattes"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo maison_atlas_img( 'placeholder-olive.webp', 'dattes' ); // phpcs:ignore ?>" alt="Image provisoire : dattes"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="<?php echo maison_atlas_img( 'placeholder-olive.webp' ); // phpcs:ignore ?>" alt="Image provisoire : olives"/></figure>
+<figure class="wp-block-image size-large"><img src="<?php echo maison_atlas_img( 'placeholder-olive.webp', 'olives' ); // phpcs:ignore ?>" alt="Image provisoire : olives"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>

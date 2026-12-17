@@ -88,10 +88,14 @@ add_action( 'init', 'maison_atlas_pattern_categories' );
 /**
  * URL d'une image du thème (utilisée dans les compositions).
  *
- * @param string $file Nom du fichier dans assets/images.
+ * @param string $file  Nom du fichier dans assets/images.
+ * @param string $photo Photo facultative (assets/images/photos/<nom>.webp), utilisée si elle existe.
  * @return string
  */
-function maison_atlas_img( $file ) {
+function maison_atlas_img( $file, $photo = '' ) {
+	if ( $photo && file_exists( get_theme_file_path( 'assets/images/photos/' . $photo . '.webp' ) ) ) {
+		$file = 'photos/' . $photo . '.webp';
+	}
 	return esc_url( get_theme_file_uri( 'assets/images/' . $file ) );
 }
 

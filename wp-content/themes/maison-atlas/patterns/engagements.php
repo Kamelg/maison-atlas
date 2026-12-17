@@ -18,7 +18,7 @@ $ma_items = array(
 <div class="wp-block-group alignfull has-sable-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"3.5rem"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"ma-rounded"} -->
-<figure class="wp-block-image size-large ma-rounded"><img src="<?php echo maison_atlas_img( 'placeholder.webp' ); // phpcs:ignore ?>" alt="Image provisoire : photo du boucher à la découpe à venir"/></figure>
+<figure class="wp-block-image size-large ma-rounded"><img src="<?php echo maison_atlas_img( 'placeholder.webp', 'decoupe' ); // phpcs:ignore ?>" alt="Image provisoire : photo du boucher à la découpe à venir"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 

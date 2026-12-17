@@ -18,7 +18,7 @@ echo maison_atlas_wrap( // phpcs:ignore
 	. maison_atlas_h( 'L’épicerie orientale' )
 	. maison_atlas_p( 'Au fond du magasin, un rayon d’épicerie du Maghreb et du Moyen-Orient : épices, semoules, légumineuses, olives, dattes, thés… pour accompagner vos viandes.' )
 	. '<!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"ma-rounded"} -->
-<figure class="wp-block-image size-large ma-rounded"><img src="' . maison_atlas_img( 'placeholder.webp' ) . '" alt="Image provisoire : photo de la boutique à venir"/></figure>
+<figure class="wp-block-image size-large ma-rounded"><img src="' . maison_atlas_img( 'placeholder.webp', 'boutique' ) . '" alt="Image provisoire : photo de la boutique à venir"/></figure>
 <!-- /wp:image -->
 
 '
