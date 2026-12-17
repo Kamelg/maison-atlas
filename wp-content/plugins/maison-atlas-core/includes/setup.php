@@ -147,6 +147,7 @@ function ma_import_image( $path, $title, $alt = '' ) {
 		array(
 			'post_mime_type' => $type['type'],
 			'post_title'     => $title,
+			'post_name'      => 'media-' . sanitize_title( pathinfo( $path, PATHINFO_FILENAME ) ),
 			'post_status'    => 'inherit',
 		),
 		$upload['file']
